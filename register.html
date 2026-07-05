@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registrieren | KI Lehrer</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.box{
+background:white;
+width:500px;
+padding:40px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+h1{
+text-align:center;
+margin-bottom:10px;
+}
+
+p{
+text-align:center;
+color:gray;
+margin-bottom:25px;
+}
+
+.step{
+display:none;
+}
+
+.step.active{
+display:block;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:bold;
+}
+
+input, select{
+width:100%;
+padding:14px;
+margin-bottom:18px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+.subjects{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin-bottom:20px;
+}
+
+.subject{
+background:#f3f4f6;
+padding:12px;
+border-radius:10px;
+cursor:pointer;
+border:2px solid transparent;
+text-align:center;
+}
+
+.subject.selected{
+background:#4f46e5;
+color:white;
+border-color:#312e81;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+.next{
+background:#4f46e5;
+color:white;
+}
+
+.backbtn{
+background:#e5e7eb;
+color:black;
+}
+
+.success{
+color:green;
+font-weight:bold;
+text-align:center;
+margin-top:15px;
+}
+
+.error{
+color:red;
+font-weight:bold;
+text-align:center;
+margin-top:15px;
+}
+
+.small-link{
+text-align:center;
+margin-top:20px;
+}
+
+.small-link a{
+color:#4f46e5;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>📝 Registrieren</h1>
+<p id="stepText">Schritt 1 von 4: Konto erstellen</p>
+
+<div class="step active" id="step1">
+
+<label>Benutzername</label>
+<input id="username" type="text" placeholder="Benutzername">
+
+<label>E-Mail</label>
+<input id="email" type="email" placeholder="E-Mail">
+
+<label>Passwort</label>
+<input id="password" type="password" placeholder="Passwort">
+
+<label>Passwort wiederholen</label>
+<input id="password2" type="password" placeholder="Passwort wiederholen">
+
+<button class="next" onclick="nextStep(2)">Weiter</button>
+
+</div>
+
+<div class="step" id="step2">
+
+<label>Alter</label>
+<input id="age" type="number" placeholder="z. B. 15">
+
+<label>Klasse</label>
+<select id="classLevel">
+<option value="">Klasse auswählen</option>
+<option>5. Klasse</option>
+<option>6. Klasse</option>
+<option>7. Klasse</option>
+<option>8. Klasse</option>
+<option>9. Klasse</option>
+<option>10. Klasse</option>
+<option>11. Klasse</option>
+<option>12. Klasse</option>
+<option>13. Klasse</option>
+</select>
+
+<div class="buttons">
+<button class="backbtn" onclick="nextStep(1)">Zurück</button>
+<button class="next" onclick="nextStep(3)">Weiter</button>
+</div>
+
+</div>
+
+<div class="step" id="step3">
+
+<p>Wähle deine Schulfächer aus:</p>
+
+<div class="subjects">
+<div class="subject" onclick="toggleSubject(this)">Mathematik</div>
+<div class="subject" onclick="toggleSubject(this)">Deutsch</div>
+<div class="subject" onclick="toggleSubject(this)">Englisch</div>
+<div class="subject" onclick="toggleSubject(this)">Biologie</div>
+<div class="subject" onclick="toggleSubject(this)">Chemie</div>
+<div class="subject" onclick="toggleSubject(this)">Physik</div>
+<div class="subject" onclick="toggleSubject(this)">Geschichte</div>
+<div class="subject" onclick="toggleSubject(this)">Erdkunde</div>
+<div class="subject" onclick="toggleSubject(this)">Politik</div>
+<div class="subject" onclick="toggleSubject(this)">Religion/Ethik</div>
+<div class="subject" onclick="toggleSubject(this)">Informatik</div>
+<div class="subject" onclick="toggleSubject(this)">Sport</div>
+<div class="subject" onclick="toggleSubject(this)">Kunst</div>
+<div class="subject" onclick="toggleSubject(this)">Musik</div>
+<div class="subject" onclick="toggleSubject(this)">Französisch</div>
+<div class="subject" onclick="toggleSubject(this)">Spanisch</div>
+</div>
+
+<div class="buttons">
+<button class="backbtn" onclick="nextStep(2)">Zurück</button>
+<button class="next" onclick="nextStep(4)">Weiter</button>
+</div>
+
+</div>
+
+<div class="step" id="step4">
+
+<label>Wie soll dein KI-Lehrer heißen?</label>
+<input id="teacherName" type="text" placeholder="z. B. Herr Nova">
+
+<label>Geschlecht des KI-Lehrers</label>
+<select id="teacherGender">
+<option value="">Auswählen</option>
+<option>Männlich</option>
+<option>Weiblich</option>
+<option>Neutral</option>
+</select>
+
+<div class="buttons">
+<button class="backbtn" onclick="nextStep(3)">Zurück</button>
+<button class="next" onclick="register()">Konto erstellen</button>
+</div>
+
+</div>
+
+<div id="message"></div>
+
+<div class="small-link">
+<a href="login.html">Bereits ein Konto? Login</a>
+</div>
+
+</div>
+
+<script>
+let currentStep = 1;
+
+function nextStep(step){
+    if(step === 2 && !checkAccount()) return;
+    if(step === 3 && !checkAgeClass()) return;
+    if(step === 4 && !checkSubjects()) return;
+
+    document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+    document.getElementById("step" + step).classList.add("active");
+
+    currentStep = step;
+
+    const texts = {
+        1: "Schritt 1 von 4: Konto erstellen",
+        2: "Schritt 2 von 4: Alter & Klasse",
+        3: "Schritt 3 von 4: Fächer auswählen",
+        4: "Schritt 4 von 4: KI-Lehrer einstellen"
+    };
+
+    document.getElementById("stepText").innerText = texts[step];
+    document.getElementById("message").innerHTML = "";
+}
+
+function checkAccount(){
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const password2 = document.getElementById("password2").value;
+
+    if(!username || !email || !password || !password2){
+        showError("Bitte fülle alle Felder aus.");
+        return false;
+    }
+
+    if(password !== password2){
+        showError("Die Passwörter stimmen nicht überein.");
+        return false;
+    }
+
+    if(password.length < 6){
+        showError("Das Passwort muss mindestens 6 Zeichen haben.");
+        return false;
+    }
+
+    return true;
+}
+
+function checkAgeClass(){
+    const age = document.getElementById("age").value;
+    const classLevel = document.getElementById("classLevel").value;
+
+    if(!age || !classLevel){
+        showError("Bitte gib Alter und Klasse an.");
+        return false;
+    }
+
+    return true;
+}
+
+function checkSubjects(){
+    const subjects = document.querySelectorAll(".subject.selected");
+
+    if(subjects.length === 0){
+        showError("Bitte wähle mindestens ein Fach aus.");
+        return false;
+    }
+
+    return true;
+}
+
+function toggleSubject(element){
+    element.classList.toggle("selected");
+}
+
+function register(){
+    const teacherName = document.getElementById("teacherName").value;
+    const teacherGender = document.getElementById("teacherGender").value;
+
+    if(!teacherName || !teacherGender){
+        showError("Bitte gib Lehrername und Geschlecht an.");
+        return;
+    }
+
+    const selectedSubjects = [];
+    document.querySelectorAll(".subject.selected").forEach(s => {
+        selectedSubjects.push(s.innerText);
+    });
+
+    localStorage.setItem("username", document.getElementById("username").value);
+    localStorage.setItem("userEmail", document.getElementById("email").value);
+    localStorage.setItem("userPassword", document.getElementById("password").value);
+    localStorage.setItem("age", document.getElementById("age").value);
+    localStorage.setItem("classLevel", document.getElementById("classLevel").value);
+    localStorage.setItem("subjects", JSON.stringify(selectedSubjects));
+    localStorage.setItem("teacherName", teacherName);
+    localStorage.setItem("teacherGender", teacherGender);
+
+    localStorage.setItem("loggedIn", "true");
+    localStorage.setItem("currentUser", document.getElementById("username").value);
+
+    document.getElementById("message").innerHTML =
+        "<p class='success'>Konto erstellt! Du wirst angemeldet...</p>";
+
+    setTimeout(function(){
+        window.location.href = "dashboard.html";
+    }, 1200);
+}
+
+function showError(text){
+    document.getElementById("message").innerHTML =
+        "<p class='error'>" + text + "</p>";
+}
+</script>
+
+</body>
+</html>

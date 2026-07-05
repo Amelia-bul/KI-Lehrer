@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <title>KI Lehrer Chat</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f2f2f2;
+            padding-top: 30px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-left: 5px;
+            cursor: pointer;
+            border: none;
+            background-color: blue;
+            color: white;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        #chat {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            min-height: 150px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <script src="js/app.js"></script>
+
+    <h1>🧠 KI Lehrer Chat</h1>
+
+    <input id="frage" placeholder="Stelle eine Frage">
+    <button onclick="senden()">Senden</button>
+
+    <div id="chat"></div>
+
+   <script>
+async function senden() {
+    let frage = document.getElementById("frage").value;
+    let chat = document.getElementById("chat");
+
+    if (frage === "") return;
+
+    chat.innerHTML += "<p><b>Du:</b> " + frage + "</p>";
+    document.getElementById("frage").value = "";
+
+    chat.innerHTML += "<p><b>KI:</b> denkt nach...</p>";
+
+    const res = await fetch("http://localhost:3000/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: frage })
+    });
+
+    const data = await res.json();
+
+    chat.lastElementChild.innerHTML = "<b>KI:</b> " + data.answer;
+}
+</script>
+
+</body>
+</html>

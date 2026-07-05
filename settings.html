@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Einstellungen | KI Lehrer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#111;
+}
+
+body.dark{
+    background:#111827;
+    color:white;
+}
+
+header{
+    background:#4f46e5;
+    color:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.settings-layout{
+    display:flex;
+    min-height:calc(100vh - 70px);
+}
+
+.sidebar{
+    width:280px;
+    background:white;
+    border-right:1px solid #ddd;
+    padding:25px;
+}
+
+body.dark .sidebar{
+    background:#1f2937;
+    border-right:1px solid #374151;
+}
+
+.sidebar h2{
+    margin-bottom:25px;
+}
+
+.menu-item{
+    padding:15px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-bottom:10px;
+    font-weight:bold;
+}
+
+.menu-item:hover,
+.menu-item.active{
+    background:#4f46e5;
+    color:white;
+}
+
+.content{
+    flex:1;
+    padding:40px;
+}
+
+.content-box{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    max-width:650px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+body.dark .content-box{
+    background:#1f2937;
+}
+
+.option{
+    margin-top:25px;
+}
+
+.option h3{
+    margin-bottom:10px;
+}
+
+select{
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+    width:250px;
+}
+
+.toggle-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:15px;
+}
+
+.switch{
+    position:relative;
+    width:60px;
+    height:32px;
+}
+
+.switch input{
+    display:none;
+}
+
+.slider{
+    position:absolute;
+    cursor:pointer;
+    inset:0;
+    background:#ccc;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.slider:before{
+    content:"";
+    position:absolute;
+    height:24px;
+    width:24px;
+    left:4px;
+    top:4px;
+    background:white;
+    border-radius:50%;
+    transition:.3s;
+}
+
+input:checked + .slider{
+    background:#4f46e5;
+}
+
+input:checked + .slider:before{
+    transform:translateX(28px);
+}
+</style>
+</head>
+
+<body>
+<script src="js/app.js"></script>
+<header>
+    <div class="logo">🧠 KI Lehrer</div>
+    <a class="back" href="dashboard.html">← Zurück</a>
+</header>
+
+<div class="settings-layout">
+
+    <aside class="sidebar">
+        <h2>Einstellungen</h2>
+
+        <div class="menu-item active" onclick="showCategory('voreinstellungen', this)">
+            Voreinstellungen
+        </div>
+
+        <div class="menu-item" onclick="showCategory('modus', this)">
+            Modus
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="content-box" id="contentBox">
+            <h1>Voreinstellungen</h1>
+            <p>Hier kannst du allgemeine Einstellungen für deinen KI-Lehrer festlegen.</p>
+
+            <div class="option">
+                <h3>Klassenstufe</h3>
+                <select>
+                    <option>5. Klasse</option>
+                    <option>6. Klasse</option>
+                    <option>7. Klasse</option>
+                    <option>8. Klasse</option>
+                    <option>9. Klasse</option>
+                    <option>10. Klasse</option>
+                </select>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+    window.location.href = "login.html";
+}
+
+function showCategory(category, element){
+    document.querySelectorAll(".menu-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    const box = document.getElementById("contentBox");
+
+    if(category === "voreinstellungen"){
+        box.innerHTML = `
+            <h1>Voreinstellungen</h1>
+            <p>Hier kannst du allgemeine Einstellungen für deinen KI-Lehrer festlegen.</p>
+
+            <div class="option">
+                <h3>Klassenstufe</h3>
+                <select>
+                    <option>5. Klasse</option>
+                    <option>6. Klasse</option>
+                    <option>7. Klasse</option>
+                    <option>8. Klasse</option>
+                    <option>9. Klasse</option>
+                    <option>10. Klasse</option>
+                </select>
+            </div>
+        `;
+    }
+
+    if(category === "modus"){
+        box.innerHTML = `
+            <h1>Modus</h1>
+            <p>Wähle aus, ob die Website hell oder dunkel angezeigt werden soll.</p>
+
+            <div class="option">
+                <h3>Darstellung</h3>
+
+                <div class="toggle-box">
+                    <span>Hell</span>
+
+                    <label class="switch">
+                        <input type="checkbox" id="darkToggle" onchange="toggleDarkMode()">
+                        <span class="slider"></span>
+                    </label>
+
+                    <span>Dunkel</span>
+                </div>
+            </div>
+        `;
+
+        document.getElementById("darkToggle").checked =
+            localStorage.getItem("darkMode") === "true";
+    }
+}
+
+function toggleDarkMode(){
+    const dark = document.getElementById("darkToggle").checked;
+
+    localStorage.setItem("darkMode", dark);
+
+    if(dark){
+        document.body.classList.add("dark");
+    }else{
+        document.body.classList.remove("dark");
+    }
+}
+
+if(localStorage.getItem("darkMode") === "true"){
+    document.body.classList.add("dark");
+}
+</script>
+
+</body>
+</html>
